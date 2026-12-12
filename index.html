@@ -1,62 +1,401 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Security Researcher</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0b1120;
-            color: #e5e7eb;
-            text-align: center;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>0x00 // NULL_ENTITY</title>
+  <style>
+    :root {
+      --bg: #07090b;
+      --surface: #0d1116;
+      --border: #1b232c;
+      --text: #c9d1d9;
+      --muted: #6e7681;
+      --accent: #00ff66;
+      --accent-dim: rgba(0, 255, 102, 0.12);
+      --danger: #ff3b3b;
+    }
 
-        main {
-            max-width: 750px;
-            margin: 100px auto;
-            padding: 25px;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        h1 { font-size: 42px; color: #38bdf8; }
-        h2 { color: #94a3b8; font-weight: normal; }
-        p { line-height: 1.8; color: #cbd5e1; }
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 50% 0%, #0f1c16 0%, transparent 60%),
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+      background-size: 100% 100%, 100% 4px, 6px 100%;
+      color: var(--text);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 3rem 1.25rem;
+    }
 
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-            margin: 10px;
-        }
+    .container {
+      width: 100%;
+      max-width: 780px;
+    }
 
-        .tag {
-            display: inline-block;
-            border: 1px solid #334155;
-            padding: 9px 14px;
-            border-radius: 20px;
-            margin: 5px;
-        }
-    </style>
+    /* Top Status Bar */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.06em;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent);
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+      animation: blink 2.2s infinite ease-in-out;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-bottom: 3rem;
+    }
+
+    .prompt {
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      text-shadow: 0 0 20px rgba(0, 255, 102, 0.18);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 0.6em;
+      height: 1em;
+      background-color: var(--accent);
+      vertical-align: -0.12em;
+      margin-left: 4px;
+      animation: cursor-blink 1s steps(2, start) infinite;
+    }
+
+    @keyframes cursor-blink {
+      to { visibility: hidden; }
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 62ch;
+    }
+
+    .tagline strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Section Styling */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--border);
+      border-radius: 6px 0 0 6px;
+      transition: background 0.2s ease;
+    }
+
+    section:hover::before {
+      background: var(--accent);
+    }
+
+    h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 0.94rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Focus Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: 4px;
+    }
+
+    .card-title {
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    /* Disclosure Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      font-size: 0.72rem;
+      border-radius: 3px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid rgba(0, 255, 102, 0.3);
+    }
+
+    .badge-red {
+      background: rgba(255, 59, 59, 0.1);
+      color: var(--danger);
+      border-color: rgba(255, 59, 59, 0.3);
+    }
+
+    /* PGP Block */
+    .pgp-box {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      padding: 1rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      overflow-x: auto;
+      user-select: all;
+    }
+
+    .pgp-box span {
+      color: var(--text);
+    }
+
+    /* Contact Links */
+    .channels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .channel-link {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      font-size: 0.84rem;
+      border-radius: 4px;
+      transition: all 0.18s ease;
+    }
+
+    .channel-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-dim);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-    <main>
-        <h1>Hello, I'm a Security Researcher.</h1>
-        <h2>Exploring. Testing. Securing.</h2>
+  <main class="container">
+    <!-- Top Status Bar -->
+    <div class="status-bar">
+      <div class="status-indicator">
+        <span class="pulse"></span>
+        <span>NODE // OPERATIONAL</span>
+      </div>
+      <div>NO TRACKERS &bull; NO COOKIES &bull; ZERO JS</div>
+    </div>
 
-        <p>
-            I enjoy exploring web technologies, understanding
-            vulnerabilities, and learning how to make applications
-            more secure.
-        </p>
+    <!-- Hero -->
+    <header class="hero">
+      <div class="prompt">root@void:~$ whoami</div>
+      <h1>0x00 // NULL_ENTITY<span class="cursor"></span></h1>
+      <p class="tagline">
+        Independent offensive security researcher. Breaking protocols, auditing critical attack surfaces, and disclosing vulnerabilities quietly. <strong>No face. No affiliation. Signal only.</strong>
+      </p>
+    </header>
 
-        <h3>Areas of Interest</h3>
-        <span class="tag">Web Security</span>
-        <span class="tag">Bug Bounty</span>
-        <span class="tag">Penetration Testing</span>
-        <span class="tag">Security Research</span>
+    <!-- Manifesto / About -->
+    <section>
+      <h2>01 // Operational Profile</h2>
+      <p>
+        Identity is noise; proof-of-concept is the only metric that matters. I operate independently to uncover systemic flaws in web infrastructure, authentication pipelines, and low-level system binaries before they are weaponized.
+      </p>
+      <p>
+        All research is conducted strictly within responsible disclosure frameworks. If a vulnerability carries a badge, it has already been patched.
+      </p>
+    </section>
 
-        <p>Learning something new every day.</p>
-    </main>
+    <!-- Core Focus Areas -->
+    <section>
+      <h2>02 // Research Vectors</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">0-Day &amp; Vuln Research</div>
+          <div class="card-desc">Source-code auditing, fuzzing, and logic-flaw discovery across modern cloud &amp; web stacks.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Adversary Simulation</div>
+          <div class="card-desc">Red-team tradecraft, privilege escalation chains, and bypassing hardened perimeter defenses.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Reverse Engineering</div>
+          <div class="card-desc">Static and dynamic binary analysis, firmware extraction, and cryptographic implementation review.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advisory Log (Placeholder items to customize) -->
+    <section>
+      <h2>03 // Selected Advisories</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Identifier</th>
+            <th>Target Class</th>
+            <th>Severity</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CVE-2026-XXXX</td>
+            <td>OAuth Token Validation Bypass</td>
+            <td><span class="badge badge-red">CRITICAL</span></td>
+            <td>Patched</td>
+          </tr>
+          <tr>
+            <td>CVE-2026-YYYY</td>
+            <td>Kernel IPC Race Condition</td>
+            <td><span class="badge badge-red">HIGH</span></td>
+            <td>Patched</td>
+          </tr>
+          <tr>
+            <td>PRIVATE-04</td>
+            <td>Distributed Queue RCE</td>
+            <td><span class="badge">DISCLOSED</span></td>
+            <td>Resolved</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Encrypted Contact -->
+    <section>
+      <h2>04 // Secure Comms</h2>
+      <p>
+        Unencrypted messages are discarded. Verify all communications against the PGP fingerprint below before transmitting sensitive material.
+      </p>
+      <div class="pgp-box">
+        <div>PGP FINGERPRINT: <span>4F9A 8C12 E07B 3D41 99A0 &nbsp; 7B1E 0042 C8F9 11D3 8A2E</span></div>
+        <div>KEY SERVER: <span>keys.openpgp.org</span></div>
+      </div>
+      <div class="channels">
+        <a class="channel-link" href="mailto:null_entity@proton.me">[ ProtonMail ]</a>
+        <a class="channel-link" href="#pgp-public-key">[ Public Key .asc ]</a>
+        <a class="channel-link" href="#security-txt">[ security.txt ]</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <span>SHA-256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>
+      <span>100% STATIC HTML/CSS</span>
+    </footer>
+  </main>
 </body>
 </html>
